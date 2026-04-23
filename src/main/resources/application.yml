@@ -1,13 +1,17 @@
 spring:
   datasource:
-    url: jdbc:postgresql://localhost:5432/walletdb
-    username: postgres
-    password: Rama@1234
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/walletdb}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:Rama@1234}
     driver-class-name: org.postgresql.Driver
 
   jpa:
     hibernate:
       ddl-auto: none
+    show-sql: true
 
   liquibase:
     change-log: classpath:db/changelog/db.changelog-master.xml
+
+server:
+  port: ${PORT:8080}
